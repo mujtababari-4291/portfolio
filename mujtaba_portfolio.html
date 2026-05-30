@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M. Mujtaba Bari — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --text: #f5f0e8; --muted: #888878; --border: rgba(255,255,255,0.1);
+    --bg: #111110; --card: #1a1a18; --accent: #f5c400;
+    --accent-light: #2a2400; --accent-dark: #c49b00;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.6; min-height: 100vh; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 3rem; border-bottom: 0.5px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 10; }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--accent); letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; transition: all 0.2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+  .page { display: none; max-width: 960px; margin: 0 auto; padding: 4rem 3rem; animation: fadeUp 0.4s ease both; }
+  .page.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-text h1 { font-family: 'DM Serif Display', serif; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.25rem; }
+  .hero-text h1 em { font-style: italic; color: var(--accent); }
+  .hero-text p { color: var(--muted); font-weight: 300; font-size: 15px; max-width: 340px; margin-bottom: 2rem; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 10px 22px; border-radius: 100px; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #111110; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-outline { background: transparent; border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-visual { display: flex; justify-content: center; align-items: center; }
+  .avatar-wrap { width: 260px; height: 320px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--accent-light); border: 1px solid rgba(245,196,0,0.2); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; position: relative; }
+  .avatar-initials { font-family: 'DM Serif Display', serif; font-size: 5rem; color: var(--accent); padding-bottom: 1rem; opacity: 0.4; user-select: none; }
+  .tag-float { position: absolute; background: var(--card); border: 0.5px solid rgba(245,196,0,0.3); border-radius: 100px; padding: 6px 14px; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .tag1 { top: 20px; left: -20px; }
+  .tag2 { bottom: 30px; right: -20px; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4rem; align-items: start; }
+  .about-avatar { width: 100%; aspect-ratio: 3/4; border-radius: 20px; background: var(--accent-light); border: 1px solid rgba(245,196,0,0.2); display: flex; align-items: center; justify-content: center; }
+  .about-avatar span { font-family: 'DM Serif Display', serif; font-size: 6rem; color: var(--accent); opacity: 0.35; }
+  .about-content h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .about-content h2 em { color: var(--accent); font-style: italic; }
+  .about-content p { color: var(--muted); font-weight: 300; margin-bottom: 1.2rem; font-size: 15px; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 2rem; }
+  .stat-card { background: var(--card); border: 0.5px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+  .stat-card .num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--accent); }
+  .stat-card .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card { background: var(--card); border: 0.5px solid var(--border); border-radius: 16px; padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: rgba(245,196,0,0.4); transform: translateY(-2px); }
+  .skill-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .skill-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .skill-card p { font-size: 12px; color: var(--muted); font-weight: 300; }
+  .skill-bar-wrap { margin-top: 1rem; background: rgba(255,255,255,0.07); border-radius: 100px; height: 4px; }
+  .skill-bar { height: 4px; border-radius: 100px; background: var(--accent); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-info h2 { font-family: 'DM Serif Display', serif; font-size: 2.2rem; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+  .contact-info h2 em { color: var(--accent); font-style: italic; }
+  .contact-info p { color: var(--muted); font-weight: 300; margin-bottom: 2rem; }
+  .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .contact-icon { width: 38px; height: 38px; background: var(--accent-light); border: 0.5px solid rgba(245,196,0,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-detail-text .clabel { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-detail-text .value { font-size: 14px; color: var(--text); font-weight: 500; }
+  .contact-form { background: var(--card); border: 0.5px solid var(--border); border-radius: 16px; padding: 1.75rem; }
+  .contact-form h3 { font-size: 1rem; font-weight: 500; margin-bottom: 1.25rem; color: var(--text); }
+  .form-group { margin-bottom: 1rem; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .form-group input, .form-group textarea { width: 100%; background: var(--bg); border: 0.5px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: border-color 0.2s; resize: none; }
+  .form-group input:focus, .form-group textarea:focus { border-color: rgba(245,196,0,0.5); }
+  .btn-send { width: 100%; background: var(--accent); color: #111110; border: none; border-radius: 100px; padding: 12px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.2s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-send:hover { background: var(--accent-dark); }
+  .btn-send:disabled { opacity: 0.6; cursor: not-allowed; }
+  .spinner { width: 14px; height: 14px; border: 2px solid #11111040; border-top-color: #111110; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px); padding: 12px 24px; border-radius: 100px; font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 999; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--accent); color: #111110; }
+  .toast.error { background: #e24b4a; color: #fff; }
+  footer { text-align: center; padding: 2rem; font-size: 12px; color: var(--muted); border-top: 0.5px solid var(--border); margin-top: 3rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">M. Mujtaba Bari</span>
+  <ul class="nav-links">
+    <li><a class="active" onclick="showPage('home',this)">Home</a></li>
+    <li><a onclick="showPage('about',this)">About</a></li>
+    <li><a onclick="showPage('skills',this)">Skills</a></li>
+    <li><a onclick="showPage('contact',this)">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Design that<br/><em>speaks</em><br/>for itself.</h1>
+      <p>I'm a developer crafting thoughtful digital experiences that balance beauty with function.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" onclick="showPage('about', document.querySelectorAll('.nav-links a')[1])">About Me</a>
+        <a class="btn btn-outline" onclick="showPage('contact', document.querySelectorAll('.nav-links a')[3])">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-visual" style="position:relative;">
+      <div class="avatar-wrap"><span class="avatar-initials">MB</span></div>
+      <div class="tag-float tag1">✦ Available for hire</div>
+      <div class="tag-float tag2">Passionate Coder</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-grid">
+    <div><div class="about-avatar"><span>MB</span></div></div>
+    <div class="about-content">
+      <h2>Hey, I'm<br/><em>Mujtaba.</em></h2>
+      <p>I'm a passionate developer and designer based in Karachi, Pakistan. I love building clean, functional, and beautiful digital products that make a real difference.</p>
+      <p>My journey in tech started with curiosity — breaking things, putting them back together, and learning along the way. Today I work with modern web technologies to bring ideas to life.</p>
+      <p>When I'm not coding, you'll find me exploring new design trends, experimenting with side projects, or learning something new to stay ahead of the curve.</p>
+      <div class="stat-row">
+        <div class="stat-card"><div class="num">4+</div><div class="lbl">Languages</div></div>
+        <div class="stat-card"><div class="num">∞</div><div class="lbl">Curiosity</div></div>
+        <div class="stat-card"><div class="num">100%</div><div class="lbl">Committed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page" id="page-skills">
+  <p class="section-label">Skills & Technologies</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Semantic, accessible markup for the modern web.</p><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Responsive layouts, animations, and clean design systems.</p><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Dynamic, interactive experiences for the browser.</p><div class="skill-bar-wrap"><div class="skill-bar" style="width:78%"></div></div></div>
+    <div class="skill-card"><div class="skill-icon">⚙️</div><h3>C++</h3><p>Low-level programming, algorithms, and data structures.</p><div class="skill-bar-wrap"><div class="skill-bar" style="width:72%"></div></div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h2>Let's<br/><em>connect.</em></h2>
+      <p>Have a project in mind or just want to say hi? Feel free to reach out anytime.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">👤</div>
+        <div class="contact-detail-text">
+          <div class="clabel">Name</div>
+          <div class="value">M. Mujtaba Bari</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <div class="clabel">Gmail</div>
+          <div class="value">mujtababari786@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <div class="clabel">Contact Number</div>
+          <div class="value">+92 317 0104291</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="from-name" placeholder="John Doe" />
+      </div>
+      <div class="form-group">
+        <label>Your Email</label>
+        <input type="email" id="from-email" placeholder="john@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="msg-body" rows="4" placeholder="Tell me about your project..."></textarea>
+      </div>
+      <button class="btn-send" id="send-btn" onclick="sendMessage()">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer>© 2026 M. Mujtaba Bari · Built with care</footer>
+
+<script>
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  async function sendMessage() {
+    const name = document.getElementById('from-name').value.trim();
+    const email = document.getElementById('from-email').value.trim();
+    const msg = document.getElementById('msg-body').value.trim();
+    if (!name || !email || !msg) { showToast('Saare fields bharain!', 'error'); return; }
+    const btn = document.getElementById('send-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Sending...';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'bb6d1b66-270a-4ae2-b875-010e4dac76af',
+          name: name,
+          email: email,
+          message: msg,
+          subject: 'New message from portfolio — ' + name,
+          from_name: 'M. Mujtaba Bari Portfolio'
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showToast('Message send ho gaya! ✓', 'success');
+        document.getElementById('from-name').value = '';
+        document.getElementById('from-email').value = '';
+        document.getElementById('msg-body').value = '';
+      } else {
+        showToast('Error: ' + (data.message || 'Try again'), 'error');
+      }
+    } catch(e) {
+      showToast('Network error — try again!', 'error');
+    }
+    btn.disabled = false;
+    btn.innerHTML = 'Send Message →';
+  }
+
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + type + ' show';
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
